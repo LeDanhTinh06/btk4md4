@@ -1,0 +1,83 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* nền sáng mặc định */
+    margin: 0;
+    padding: 0;
+    color: #000;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+    gap: 10px; /* khoảng cách 10px giữa các hàng/cột */
+    padding: 10px;
+}
+
+.container div {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.container img {
+    width: 100%;
+    border-radius: 50%; /* hình tròn trên mobile */
+}
+
+.container div:last-child {
+    grid-column: span 1; /* cuối cùng chiếm cả cột */
+}
+
+p {
+    margin: 0;
+}
+
+/* Giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+@media (min-width: 772px) {
+    .container {
+        grid-template-columns: 1fr 1fr; /* 2 cột */
+    }
+
+    .container img {
+        border-radius: 50%; /* hình tròn */
+    }
+
+    .container div:last-child {
+        grid-column: span 2; /* cuối cùng chiếm 2 cột */
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 cột */
+    }
+
+    .container div:nth-child(3n) {
+        grid-column: span 2; /* mỗi phần tử thứ 3 chiếm 2 cột */
+    }
+
+    .container img {
+        border-radius: 0; /* xóa border-radius */
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #222;
+        color: #fff;
+    }
+
+    .container div {
+        background-color: #333; /* nền tối cho div */
+        color: #FFD700; /* chữ vàng nhạt */
+        border: 1px solid #000; /* viền đen */
+    }
+}
